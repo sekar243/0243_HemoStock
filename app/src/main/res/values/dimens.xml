@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <resources>
+        <dimen name="jarak_xs">4dp</dimen>
+        <dimen name="dp_6">6dp</dimen>
+        <dimen name="jarak_sm">8dp</dimen>
+        <dimen name="dp_10">10dp</dimen>
+        <dimen name="jarak_md">12dp</dimen>
+        <dimen name="jarak_lg">16dp</dimen>
+        <dimen name="dp_20">20dp</dimen>
+        <dimen name="dp_22">22dp</dimen>
+        <dimen name="jarak_xl">24dp</dimen>
+        <dimen name="jarak_xxl">32dp</dimen>
+        <dimen name="ukuran_avatar">44dp</dimen>
+        <dimen name="tinggi_tombol_kecil">48dp</dimen>
+        <dimen name="tinggi_tombol">50dp</dimen>
+        <dimen name="ukuran_logo">64dp</dimen>
+        <dimen name="dp_200">200dp</dimen>
+        <dimen name="tinggi_foto">260dp</dimen>
+    </resources>
+</resources>
