@@ -7,4 +7,18 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="hs_biru_tua">#FF03346E</color>
+    <color name="hs_biru_permukaan">#FF052B5E</color>
+    <color name="hs_biru_variasi">#FF0A3F82</color>
+    <color name="hs_biru_garis">#FF4F86D9</color>
+    <color name="hs_biru_muda">#FF8DB4FF</color>
+    <color name="hs_merah">#FFE01B2F</color>
+    <color name="hs_merah_gelap">#FFB3121F</color>
+    <color name="hs_merah_teks">#FFFF5A64</color>
+    <color name="hs_teks_utama">#FFFFFFFF</color>
+    <color name="hs_teks_kedua">#FFB7CBEA</color>
+    <color name="hs_status_baik">#FF6FA8FF</color>
+    <color name="hs_status_peringatan">#FFFF9AA0</color>
+
 </resources>
