@@ -1,7 +1,9 @@
 package com.example.hemostock.modeldata
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
+@Serializable
 data class User(
     val id: Int,
     val nama: String,
@@ -16,21 +18,26 @@ data class User(
     }
 }
 
+@Serializable
 data class LoginRequest(val username: String, val password: String)
 
+@Serializable
 data class RegisterRequest(
     val nama: String,
     val username: String,
     val password: String,
-    @SerializedName("konfirmasi_password") val konfirmasiPassword: String,
+    @SerialName("konfirmasi_password") val konfirmasiPassword: String,
 )
 
+@Serializable
 data class LoginData(
-    @SerializedName("access_token") val accessToken: String,
-    @SerializedName("refresh_token") val refreshToken: String,
+    @SerialName("access_token") val accessToken: String,
+    @SerialName("refresh_token") val refreshToken: String,
     val user: User,
 )
 
-data class RefreshRequest(@SerializedName("refresh_token") val refreshToken: String)
+@Serializable
+data class RefreshRequest(@SerialName("refresh_token") val refreshToken: String)
 
-data class RefreshData(@SerializedName("access_token") val accessToken: String)
+@Serializable
+data class RefreshData(@SerialName("access_token") val accessToken: String)
