@@ -1,16 +1,19 @@
 package com.example.hemostock.modeldata
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
+@Serializable
 data class GolonganCount(
-    @SerializedName("nama_golongan") val namaGolongan: String,
+    @SerialName("nama_golongan") val namaGolongan: String,
     val jumlah: Int,
 )
 
+@Serializable
 data class DashboardData(
     val total: Int,
     val mendekati: Int,
     val melewati: Int,
-    @SerializedName("batas_hari") val batasHari: Int,
-    @SerializedName("per_golongan") val perGolongan: List<GolonganCount>,
+    @SerialName("batas_hari") val batasHari: Int,
+    @SerialName("per_golongan") val perGolongan: List<GolonganCount>,
 )
