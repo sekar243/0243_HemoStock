@@ -1,5 +1,6 @@
 package com.example.hemostock.repositori
 
+import android.util.Log
 import com.example.hemostock.apiservice.ServiceApiAuth
 import com.example.hemostock.apiservice.ServiceApiHemoStock
 import com.example.hemostock.local.MSG_SESI_BERAKHIR
@@ -10,7 +11,8 @@ import com.example.hemostock.modeldata.ApiResponse
 import com.example.hemostock.modeldata.LoginRequest
 import com.example.hemostock.modeldata.RegisterRequest
 import com.example.hemostock.modeldata.User
-import com.google.gson.Gson
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import java.io.IOException
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
@@ -21,10 +23,10 @@ class RepositoryAuth(
     private val api: ServiceApiHemoStock,
     private val tokenManager: TokenManager,
     private val session: SessionManager,
-    private val gson: Gson,
+    private val json: Json,
 ) {
     suspend fun login(username: String, password: String): ApiResult<User> =
-        when (val r = safeData(gson) { authApi.login(LoginRequest(username.trim(), password)) }) {
+        when (val r = safeData(json) { authApi.login(LoginRequest(username.trim(), password)) }) {
             is ApiResult.Failure -> r
             is ApiResult.Success -> {
                 tokenManager.save(r.data.accessToken, r.data.refreshToken)
@@ -35,11 +37,11 @@ class RepositoryAuth(
         }
 
     suspend fun register(req: RegisterRequest): ApiResult<String> =
-        safeMessage(gson) { authApi.register(req) }
+        safeMessage(json) { authApi.register(req) }
 
     suspend fun restoreSession(): ApiResult<User> {
         if (!tokenManager.hasSession) return ApiResult.Failure("")
-        return when (val r = safeData(gson) { api.me() }) {
+        return when (val r = safeData(json) { api.me() }) {
             is ApiResult.Failure -> r
             is ApiResult.Success -> {
                 session.setUser(r.data)
@@ -65,18 +67,20 @@ sealed class ApiResult<out T> {
     ) : ApiResult<Nothing>()
 }
 
-suspend fun <T> safeCall(gson: Gson, block: suspend () -> T): ApiResult<T> =
+suspend fun <T> safeCall(json: Json, block: suspend () -> T): ApiResult<T> =
     try {
         ApiResult.Success(block())
     } catch (e: CancellationException) {
         throw e
     } catch (e: HttpException) {
+        val raw = try { e.response()?.errorBody()?.string() } catch (ex: Exception) { null }
+        val code = e.code()
+        Log.e("HemoStock", "HTTP $code: $raw")
         val parsed = try {
-            e.response()?.errorBody()?.string()?.let { gson.fromJson(it, ApiError::class.java) }
+            raw?.let { json.decodeFromString(ApiError.serializer(), it) }
         } catch (ex: Exception) {
             null
         }
-        val code = e.code()
         val message = when {
             code >= 500 -> MSG_SERVER
             !parsed?.message.isNullOrBlank() -> parsed?.message!!
@@ -89,19 +93,21 @@ suspend fun <T> safeCall(gson: Gson, block: suspend () -> T): ApiResult<T> =
     } catch (e: SocketTimeoutException) {
         ApiResult.Failure(MSG_TIMEOUT)
     } catch (e: IOException) {
+        Log.e("HemoStock", "Gagal terhubung", e)
         ApiResult.Failure(MSG_TIDAK_TERHUBUNG)
     } catch (e: Exception) {
+        Log.e("HemoStock", "Galat tak terduga", e)
         ApiResult.Failure(MSG_SERVER)
     }
 
-suspend fun <T : Any> safeData(gson: Gson, block: suspend () -> ApiResponse<T>): ApiResult<T> =
-    when (val r = safeCall(gson, block)) {
+suspend fun <T : Any> safeData(json: Json, block: suspend () -> ApiResponse<T>): ApiResult<T> =
+    when (val r = safeCall(json, block)) {
         is ApiResult.Failure -> r
         is ApiResult.Success -> r.data.data?.let { ApiResult.Success(it, r.data.message) } ?: ApiResult.Failure(MSG_SERVER)
     }
 
-suspend fun safeMessage(gson: Gson, block: suspend () -> ApiResponse<Any>): ApiResult<String> =
-    when (val r = safeCall(gson, block)) {
+suspend fun safeMessage(json: Json, block: suspend () -> ApiResponse<JsonElement>): ApiResult<String> =
+    when (val r = safeCall(json, block)) {
         is ApiResult.Failure -> r
         is ApiResult.Success -> ApiResult.Success(r.data.message.orEmpty(), r.data.message)
     }
