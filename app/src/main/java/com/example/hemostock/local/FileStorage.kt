@@ -8,7 +8,6 @@ import java.util.UUID
 class FileStorage(context: Context) {
     private val appContext = context.applicationContext
     private val root: File get() = appContext.filesDir
-
     fun saveFromUri(uri: Uri): String? {
         return try {
             val dir = File(root, DIR).apply { mkdirs() }
