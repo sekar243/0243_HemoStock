@@ -1,58 +1,39 @@
 package com.example.hemostock.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+import androidx.compose.ui.res.colorResource
+import com.example.hemostock.R
 
 @Composable
-fun HemoStockTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+fun HemoStockTheme(content: @Composable () -> Unit) {
+    val skema = darkColorScheme(
+        primary = colorResource(R.color.hs_merah),
+        onPrimary = colorResource(R.color.hs_teks_utama),
+        primaryContainer = colorResource(R.color.hs_merah_gelap),
+        onPrimaryContainer = colorResource(R.color.hs_teks_utama),
+        secondary = colorResource(R.color.hs_biru_muda),
+        onSecondary = colorResource(R.color.hs_biru_tua),
+        background = colorResource(R.color.hs_biru_tua),
+        onBackground = colorResource(R.color.hs_teks_utama),
+        surface = colorResource(R.color.hs_biru_permukaan),
+        onSurface = colorResource(R.color.hs_teks_utama),
+        surfaceVariant = colorResource(R.color.hs_biru_variasi),
+        onSurfaceVariant = colorResource(R.color.hs_teks_kedua),
+        surfaceContainer = colorResource(R.color.hs_biru_permukaan),
+        surfaceContainerHigh = colorResource(R.color.hs_biru_variasi),
+        outline = colorResource(R.color.hs_biru_garis),
+        outlineVariant = colorResource(R.color.hs_biru_garis),
+        error = colorResource(R.color.hs_merah_teks),
+        onError = colorResource(R.color.hs_teks_utama),
     )
+    MaterialTheme(colorScheme = skema, content = content)
+}
+
+/** Warna tambahan (dibaca dari colors.xml): biru untuk status baik, merah muda untuk peringatan. */
+object HsColors {
+    val success @Composable get() = colorResource(R.color.hs_status_baik)
+    val warning @Composable get() = colorResource(R.color.hs_status_peringatan)
+    val textSecondary @Composable get() = colorResource(R.color.hs_teks_kedua)
 }
