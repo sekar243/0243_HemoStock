@@ -16,6 +16,7 @@ import com.example.hemostock.modeldata.RefreshRequest
 import com.example.hemostock.modeldata.RegisterRequest
 import com.example.hemostock.modeldata.Sumber
 import com.example.hemostock.modeldata.User
+import kotlinx.serialization.json.JsonElement
 import okhttp3.Authenticator
 import okhttp3.Interceptor
 import okhttp3.Request
@@ -32,7 +33,7 @@ import retrofit2.http.Query
 
 interface ServiceApiAuth {
     @POST("api/v1/auth/register")
-    suspend fun register(@Body body: RegisterRequest): ApiResponse<Any>
+    suspend fun register(@Body body: RegisterRequest): ApiResponse<JsonElement>
 
     @POST("api/v1/auth/login")
     suspend fun login(@Body body: LoginRequest): ApiResponse<LoginData>
@@ -67,7 +68,7 @@ interface ServiceApiHemoStock {
     suspend fun kantongUpdate(@Path("id") id: Int, @Body body: KantongRequest): ApiResponse<Kantong>
 
     @DELETE("api/v1/kantong/{id}")
-    suspend fun kantongDelete(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun kantongDelete(@Path("id") id: Int): ApiResponse<JsonElement>
 
     // ----- Golongan Darah -----
     @GET("api/v1/golongan")
@@ -80,9 +81,9 @@ interface ServiceApiHemoStock {
     suspend fun golonganUpdate(@Path("id") id: Int, @Body body: Map<String, String?>): ApiResponse<Golongan>
 
     @DELETE("api/v1/golongan/{id}")
-    suspend fun golonganDelete(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun golonganDelete(@Path("id") id: Int): ApiResponse<JsonElement>
 
-    // ----- Lokasi Penyimpanan -----
+    // Lokasi Penyimpanan
     @GET("api/v1/lokasi")
     suspend fun lokasiList(@Query("q") q: String?): ApiResponse<List<Lokasi>>
 
@@ -93,9 +94,9 @@ interface ServiceApiHemoStock {
     suspend fun lokasiUpdate(@Path("id") id: Int, @Body body: Map<String, String?>): ApiResponse<Lokasi>
 
     @DELETE("api/v1/lokasi/{id}")
-    suspend fun lokasiDelete(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun lokasiDelete(@Path("id") id: Int): ApiResponse<JsonElement>
 
-    // ----- Sumber Darah -----
+    // Sumber Darah
     @GET("api/v1/sumber")
     suspend fun sumberList(@Query("q") q: String?): ApiResponse<List<Sumber>>
 
@@ -106,9 +107,9 @@ interface ServiceApiHemoStock {
     suspend fun sumberUpdate(@Path("id") id: Int, @Body body: Map<String, String?>): ApiResponse<Sumber>
 
     @DELETE("api/v1/sumber/{id}")
-    suspend fun sumberDelete(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun sumberDelete(@Path("id") id: Int): ApiResponse<JsonElement>
 
-    // ----- Akun pengguna (Admin) -----
+    // Akun pengguna (Admin)
     @GET("api/v1/pengguna")
     suspend fun akunList(@Query("q") q: String?): ApiResponse<List<User>>
 
@@ -119,7 +120,7 @@ interface ServiceApiHemoStock {
     suspend fun akunUpdate(@Path("id") id: Int, @Body body: AkunRequest): ApiResponse<User>
 
     @DELETE("api/v1/pengguna/{id}")
-    suspend fun akunDelete(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun akunDelete(@Path("id") id: Int): ApiResponse<JsonElement>
 }
 
 class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
