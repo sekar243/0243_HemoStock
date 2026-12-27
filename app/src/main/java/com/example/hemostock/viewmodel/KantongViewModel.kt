@@ -175,6 +175,12 @@ class KantongFormViewModel(
         private set
     var foto by mutableStateOf<String?>(null)
         private set
+    private var statusAwal by mutableStateOf(StatusKantong.TERSEDIA)
+    private var tanggalAwal = ""
+    val pilihanStatus: List<String>
+        get() = if (id != null && statusAwal != StatusKantong.TERSEDIA)
+            StatusKantong.semua.filter { it != StatusKantong.TERSEDIA }
+        else StatusKantong.semua
 
     var golongan by mutableStateOf<List<Golongan>>(emptyList())
         private set
@@ -233,6 +239,10 @@ class KantongFormViewModel(
                         idSumber = k.idSumber
                         tanggal = k.tanggalKedaluwarsa
                         status = k.status
+                        status = k.status
+                        statusAwal = k.status
+                        tanggalAwal = k.tanggalKedaluwarsa
+                        foto = k.fotoLabel
                         foto = k.fotoLabel
                         originalFoto = k.fotoLabel
                     }
@@ -286,6 +296,13 @@ class KantongFormViewModel(
         if (idLokasi == null) e["id_lokasi"] = "Lokasi penyimpanan wajib diisi."
         if (idSumber == null) e["id_sumber"] = "Sumber darah wajib diisi."
         if (tanggal.isBlank()) e["tanggal_kedaluwarsa"] = "Tanggal kedaluwarsa wajib diisi."
+        if (id != null && statusAwal != StatusKantong.TERSEDIA) {
+            if (status == StatusKantong.TERSEDIA)
+                e["status"] = "Kantong yang sudah Kedaluwarsa atau Tidak Tersedia tidak dapat diubah menjadi Tersedia."
+            val hariIni = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+            if (tanggalAwal.isNotBlank() && tanggalAwal < hariIni && tanggal.isNotBlank() && tanggal >= hariIni)
+                e["tanggal_kedaluwarsa"] = "Kantong yang sudah kedaluwarsa tidak dapat diberi tanggal yang belum lewat."
+        }
         return e
     }
 
