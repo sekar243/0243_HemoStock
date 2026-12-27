@@ -98,4 +98,21 @@
         <string name="apakah_anda_yakin_ingin_menghapus_data_i">Apakah Anda yakin ingin menghapus data ini?</string>
         <string name="gagal">Gagal</string>
         <string name="ok">OK</string>
+        <string name="judul_login">Masuk</string>
+        <string name="judul_register">Registrasi</string>
+        <string name="judul_beranda">Beranda</string>
+        <string name="judul_kantong">Kantong darah</string>
+        <string name="judul_detail_kantong">Detail kantong</string>
+        <string name="judul_tambah_kantong">Tambah kantong</string>
+        <string name="judul_ubah_kantong">Ubah kantong</string>
+        <string name="judul_data_pendukung">Data pendukung</string>
+        <string name="judul_golongan">Golongan Darah</string>
+        <string name="judul_lokasi">Lokasi Penyimpanan</string>
+        <string name="judul_sumber">Sumber Darah</string>
+        <string name="judul_akun">Akun pengguna</string>
+        <string name="sapaan_user">Halo, %1$s</string>
+        <string name="foto_label_kantong">Foto label kantong %1$s</string>
+        <string name="kode_kantong">Kode kantong</string>
+        <string name="nama">Nama</string>
+        <string name="pilih">Pilih</string>
 </resources>
