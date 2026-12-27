@@ -1,7 +1,6 @@
 package com.example.hemostock.repositori
 
 import android.content.Context
-import com.google.gson.GsonBuilder
 import com.example.hemostock.apiservice.AuthInterceptor
 import com.example.hemostock.apiservice.ServiceApiAuth
 import com.example.hemostock.apiservice.ServiceApiHemoStock
@@ -11,9 +10,11 @@ import com.example.hemostock.local.SessionManager
 import com.example.hemostock.local.TokenManager
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 private const val BASE_URL = "http://10.0.2.2:3000/"
 
@@ -24,9 +25,12 @@ class ContainerApp(context: Context) {
 
     val flash = MutableStateFlow<String?>(null)
 
-    private val gson = GsonBuilder().serializeNulls().create()
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        explicitNulls = true
+    }
 
-    // Batas waktu 15 detik
     private fun baseClient() = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
@@ -35,7 +39,7 @@ class ContainerApp(context: Context) {
     private fun retrofit(client: OkHttpClient) = Retrofit.Builder()
         .baseUrl(BASE_URL)
         .client(client)
-        .addConverterFactory(GsonConverterFactory.create(gson))
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
 
     private val authApi: ServiceApiAuth = retrofit(baseClient().build()).create(ServiceApiAuth::class.java)
@@ -47,11 +51,11 @@ class ContainerApp(context: Context) {
 
     private val api: ServiceApiHemoStock = retrofit(apiClient).create(ServiceApiHemoStock::class.java)
 
-    val repositoryAuth = RepositoryAuth(authApi, api, tokenManager, session, gson)
-    val repositoryDashboard = RepositoryDashboard(api, gson)
-    val repositoryKantong = RepositoryKantong(api, gson)
-    val repositoryGolongan = RepositoryGolongan(api, gson)
-    val repositoryLokasi = RepositoryLokasi(api, gson)
-    val repositorySumber = RepositorySumber(api, gson)
-    val repositoryAkun = RepositoryAkun(api, gson)
+    val repositoryAuth = RepositoryAuth(authApi, api, tokenManager, session, json)
+    val repositoryDashboard = RepositoryDashboard(api, json)
+    val repositoryKantong = RepositoryKantong(api, json)
+    val repositoryGolongan = RepositoryGolongan(api, json)
+    val repositoryLokasi = RepositoryLokasi(api, json)
+    val repositorySumber = RepositorySumber(api, json)
+    val repositoryAkun = RepositoryAkun(api, json)
 }
