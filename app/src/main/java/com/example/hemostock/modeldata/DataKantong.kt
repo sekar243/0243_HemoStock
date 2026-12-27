@@ -1,31 +1,35 @@
 package com.example.hemostock.modeldata
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
+@Serializable
 data class Kantong(
-    @SerializedName("id_kantong") val id: Int,
-    @SerializedName("kode_kantong") val kode: String,
-    @SerializedName("id_golongan") val idGolongan: Int,
-    @SerializedName("nama_golongan") val namaGolongan: String,
-    @SerializedName("id_lokasi") val idLokasi: Int,
-    @SerializedName("nama_lokasi") val namaLokasi: String,
-    @SerializedName("id_sumber") val idSumber: Int,
-    @SerializedName("nama_sumber") val namaSumber: String,
-    @SerializedName("id_pengguna") val idPengguna: Int,
-    @SerializedName("nama_pencatat") val namaPencatat: String,
-    @SerializedName("tanggal_kedaluwarsa") val tanggalKedaluwarsa: String,
+    @SerialName("id_kantong") val id: Int,
+    @SerialName("kode_kantong") val kode: String,
+    @SerialName("id_golongan") val idGolongan: Int,
+    @SerialName("nama_golongan") val namaGolongan: String,
+    @SerialName("id_lokasi") val idLokasi: Int,
+    @SerialName("nama_lokasi") val namaLokasi: String,
+    @SerialName("id_sumber") val idSumber: Int,
+    @SerialName("nama_sumber") val namaSumber: String,
+    @SerialName("id_pengguna") val idPengguna: Int,
+    @SerialName("nama_pencatat") val namaPencatat: String,
+    @SerialName("tanggal_kedaluwarsa") val tanggalKedaluwarsa: String,
     val status: String,
-    @SerializedName("foto_label") val fotoLabel: String?,
+    @SerialName("foto_label") val fotoLabel: String?,
 )
 
+
+@Serializable
 data class KantongRequest(
-    @SerializedName("kode_kantong") val kode: String,
-    @SerializedName("id_golongan") val idGolongan: Int?,
-    @SerializedName("id_lokasi") val idLokasi: Int?,
-    @SerializedName("id_sumber") val idSumber: Int?,
-    @SerializedName("tanggal_kedaluwarsa") val tanggal: String,
+     @SerialName("kode_kantong") val kode: String,
+     @SerialName("id_golongan") val idGolongan: Int?,
+     @SerialName("id_lokasi") val idLokasi: Int?,
+     @SerialName("id_sumber") val idSumber: Int?,
+     @SerialName("tanggal_kedaluwarsa") val tanggal: String,
     val status: String,
-    @SerializedName("foto_label") val fotoLabel: String?,
+     @SerialName("foto_label") val fotoLabel: String?,
 )
 
 object StatusKantong {
