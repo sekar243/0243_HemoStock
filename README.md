@@ -23,3 +23,10 @@ PROGRESS MINGGUAN
 - **ViewModel (MVVM)** (`7fb59a0`, `9b6182d`, `a8a82a2`, `f989fc3`, `ce36ee2`, `f7a9ecd`): Membuat ViewModel untuk login dan registrasi, golongan, lokasi, sumber, dan akun, serta menambahkan validasi status dan tanggal kedaluwarsa pada `KantongViewModel` (kantong yang sudah *Kedaluwarsa* atau *Tidak Tersedia* tidak dapat kembali menjadi *Tersedia*).
 - **Manifest dan Kelas Aplikasi** (`7fc12b2`, `d0522ce`): Menambahkan izin akses internet dan konfigurasi pada `AndroidManifest.xml`, serta mendaftarkan kelas aplikasi HemoStock agar `ContainerApp` terinisialisasi saat aplikasi dibuka.
 - **Konfigurasi Proyek** (`57a3ccc`, `129b21f`): Memperbarui `misc.xml` dan menambahkan pengaturan migrasi Gradle pada `.idea/gradle.xml`.
+
+### 📅 Minggu 16 (29 Desember 2026)
+
+- **Validasi Nama dan Akun pada Kelola Akun** (`ac99bf1`): Memperbarui `AkunViewModel.kt`. Nama kini minimal 3 karakter dan harus mengandung minimal satu huruf (angka masih boleh, tetapi tidak boleh hanya simbol atau angka). Akun minimal 4 karakter, tidak boleh mengandung spasi, dan harus mengandung minimal satu huruf.
+- **Validasi Nama pada Registrasi** (`cd1508a`): Memperbarui `AuthViewModel.kt` dengan aturan nama yang sama, yaitu minimal 3 karakter dan minimal satu huruf, sehingga kesalahan langsung tampil di layar sebelum data dikirim ke server.
+- **Validasi Nama Lokasi** (`8d8f38e`): Memperbarui `LokasiViewModel.kt` agar nama lokasi penyimpanan tidak boleh hanya berisi angka.
+- **Validasi Nama dan Alamat Sumber** (`f34b788`): Memperbarui `SumberViewModel.kt` agar nama sumber darah dan alamat sumber tidak boleh hanya berisi angka.
