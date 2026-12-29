@@ -98,9 +98,6 @@ class AkunViewModel(
         else if (nama.trim().length < 3) e["nama"] = "Nama minimal 3 karakter."
         else if (nama.none { it.isLetter() }) e["nama"] = "Nama harus mengandung minimal satu huruf."
         if (username.isBlank()) e["username"] = "Akun wajib diisi."
-        else if (username.trim().length < 4) e["username"] = "Akun minimal 4 karakter."
-        else if (username.trim().any { it.isWhitespace() }) e["username"] = "Akun tidak boleh mengandung spasi."
-        else if (username.none { it.isLetter() }) e["username"] = "Akun harus mengandung minimal satu huruf."
         if (editingId == null && password.isEmpty()) e["password"] = "Kata sandi wajib diisi."
         else if (password.isNotEmpty() && password.length < 8) e["password"] = "Kata sandi minimal 8 karakter."
         return e
