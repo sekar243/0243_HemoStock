@@ -26,8 +26,5 @@ PROGRESS MINGGUAN
 
 ### 📅 Minggu 16 (29 Desember 2026)
 
-- **Validasi Nama pada Kelola Akun** (`ac99bf1`): Memperbarui `AkunViewModel.kt`. Nama kini minimal 3 karakter dan harus mengandung minimal satu huruf (angka masih boleh, tetapi tidak boleh hanya simbol atau angka).
-- **Validasi Nama pada Registrasi** (`cd1508a`): Memperbarui `AuthViewModel.kt` dengan aturan nama yang sama, yaitu minimal 3 karakter dan minimal satu huruf, sehingga kesalahan langsung tampil di layar sebelum data dikirim ke server.
-- **Validasi Nama Lokasi** (`8d8f38e`): Memperbarui `LokasiViewModel.kt` agar nama lokasi penyimpanan tidak boleh hanya berisi angka.
-- **Validasi Nama dan Alamat Sumber** (`f34b788`): Memperbarui `SumberViewModel.kt` agar nama sumber darah dan alamat sumber tidak boleh hanya berisi angka.
-- - **Penyederhanaan Validasi Akun** (`ce836fc`): Menghapus aturan format akun (minimal 4 karakter, tanpa spasi, dan harus berisi huruf) pada `AkunViewModel.kt` sehingga validasi akun kembali sesuai SRS, yaitu hanya wajib diisi dan unik.
+- **Penambahan Validasi Masukan pada ViewModel** (`ac99bf1`, `cd1508a`, `8d8f38e`, `f34b788`): Menambahkan pemeriksaan masukan pada `AkunViewModel.kt`, `AuthViewModel.kt`, `LokasiViewModel.kt`, dan `SumberViewModel.kt`, yaitu aturan format nama dan akun serta larangan nama lokasi, nama sumber, dan alamat yang hanya berisi angka.
+- **Penyederhanaan Validasi agar Sesuai SRS** (`ce836fc`, `f5fb5c5`, `3a29cef`, `19f7610`, `6c23b25`): Setelah ditinjau terhadap SRS, aturan format yang tidak tertulis di SRS dihapus. Pada `AkunViewModel.kt` dan `AuthViewModel.kt`, validasi akun dan nama kembali hanya wajib diisi, sedangkan `LokasiViewModel.kt` dan `SumberViewModel.kt` tidak lagi menolak nama atau alamat yang hanya berisi angka. Validasi golongan darah (delapan nilai), kontak (hanya angka), dan status kantong tetap dipertahankan.
