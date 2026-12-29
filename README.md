@@ -26,7 +26,8 @@ PROGRESS MINGGUAN
 
 ### 📅 Minggu 16 (29 Desember 2026)
 
-- **Validasi Nama dan Akun pada Kelola Akun** (`ac99bf1`): Memperbarui `AkunViewModel.kt`. Nama kini minimal 3 karakter dan harus mengandung minimal satu huruf (angka masih boleh, tetapi tidak boleh hanya simbol atau angka). Akun minimal 4 karakter, tidak boleh mengandung spasi, dan harus mengandung minimal satu huruf.
+- **Validasi Nama pada Kelola Akun** (`ac99bf1`): Memperbarui `AkunViewModel.kt`. Nama kini minimal 3 karakter dan harus mengandung minimal satu huruf (angka masih boleh, tetapi tidak boleh hanya simbol atau angka).
 - **Validasi Nama pada Registrasi** (`cd1508a`): Memperbarui `AuthViewModel.kt` dengan aturan nama yang sama, yaitu minimal 3 karakter dan minimal satu huruf, sehingga kesalahan langsung tampil di layar sebelum data dikirim ke server.
 - **Validasi Nama Lokasi** (`8d8f38e`): Memperbarui `LokasiViewModel.kt` agar nama lokasi penyimpanan tidak boleh hanya berisi angka.
 - **Validasi Nama dan Alamat Sumber** (`f34b788`): Memperbarui `SumberViewModel.kt` agar nama sumber darah dan alamat sumber tidak boleh hanya berisi angka.
+- - **Penyederhanaan Validasi Akun** (`ce836fc`): Menghapus aturan format akun (minimal 4 karakter, tanpa spasi, dan harus berisi huruf) pada `AkunViewModel.kt` sehingga validasi akun kembali sesuai SRS, yaitu hanya wajib diisi dan unik.
