@@ -90,9 +90,7 @@ class SumberViewModel(private val repo: RepositorySumber) : ViewModel() {
     private fun validate(): Map<String, String> {
         val e = mutableMapOf<String, String>()
         if (nama.isBlank()) e["nama"] = "Nama sumber wajib diisi."
-        else if (alamat.none { it.isLetter() }) e["alamat"] = "Alamat tidak boleh hanya berisi angka."
         else if (nama.trim().length > 100) e["nama"] = "Nama sumber maksimal 100 karakter."
-        else if (nama.none { it.isLetter() }) e["nama"] = "Nama sumber tidak boleh hanya berisi angka."
         if (alamat.isBlank()) e["alamat"] = "Alamat wajib diisi."
         if (kontak.isBlank()) e["kontak"] = "Kontak wajib diisi."
         else if (!kontak.trim().all { it in '0'..'9' }) e["kontak"] = "Kontak hanya boleh berisi angka."
