@@ -100,8 +100,6 @@ class RegisterViewModel(
     private fun validate(): Map<String, String> {
         val e = mutableMapOf<String, String>()
         if (nama.isBlank()) e["nama"] = "Nama wajib diisi."
-        else if (nama.trim().length < 3) e["nama"] = "Nama minimal 3 karakter."
-        else if (nama.none { it.isLetter() }) e["nama"] = "Nama harus mengandung minimal satu huruf."
         if (username.isBlank()) e["username"] = "Akun wajib diisi."
         if (password.isEmpty()) e["password"] = "Kata sandi wajib diisi."
         else if (password.length < 8) e["password"] = "Kata sandi minimal 8 karakter."
