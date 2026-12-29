@@ -87,6 +87,7 @@ class LokasiViewModel(private val repo: RepositoryLokasi) : ViewModel() {
         val e = mutableMapOf<String, String>()
         if (nama.isBlank()) e["nama"] = "Nama lokasi wajib diisi."
         else if (nama.trim().length > 100) e["nama"] = "Nama lokasi maksimal 100 karakter."
+        else if (nama.none { it.isLetter() }) e["nama"] = "Nama lokasi tidak boleh hanya berisi angka."
         return e
     }
 
